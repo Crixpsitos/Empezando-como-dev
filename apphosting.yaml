@@ -13,7 +13,11 @@ runConfig:
     unhealthyThreshold: 5
 
 # Environment variables and secrets.
-# env:
+env:
+  - variable: MONGODB_READ_URI
+    secret: mongodbReadUri
+    availability:
+      - RUNTIME
   # Configure environment variables.
   # See https://firebase.google.com/docs/app-hosting/configure#user-defined-environment
   # - variable: MESSAGE

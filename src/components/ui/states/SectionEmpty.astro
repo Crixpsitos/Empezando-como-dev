@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props as Props;
+---
+
+<div class="border-y border-custom-border py-10 text-center sm:py-12">
+  <div
+    aria-hidden="true"
+    class="mx-auto mb-4 grid size-10 place-items-center rounded-lg border border-custom-border bg-custom-input font-label-md text-on-surface-variant"
+  >
+    &gt;_
+  </div>
+  <h3 class="font-headline-md text-lg font-semibold text-on-surface">{title}</h3>
+  <p class="mx-auto mt-2 max-w-md font-body-md text-sm text-on-surface-variant">
+    {description}
+  </p>
+</div>

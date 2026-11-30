@@ -1,32 +1,61 @@
 ---
+import type { Post } from "../../../domain/posts/post";
 import ArticleCard from "../../ui/ArticleCard.astro";
+import PostCard from "../../ui/PostCard.astro";
+import SectionEmpty from "../../ui/states/SectionEmpty.astro";
+import SectionError from "../../ui/states/SectionError.astro";
+import SectionLoading from "../../ui/states/SectionLoading.astro";
+
+interface Props {
+  posts?: Post[];
+  state?: "ready" | "loading" | "error";
+}
 
 const currentYear = new Date().getFullYear();
+const { posts = [], state = "ready" } = Astro.props as Props;
+const [featuredPost, ...secondaryPosts] = posts;
 ---
 
 <section class="py-stack_lg flex flex-col gap-8">
   <div
-    class="flex justify-between items-end border-b border-outline-variant/30 pb-4"
+    class="flex flex-col items-start gap-3 border-b border-outline-variant/30 pb-4 sm:flex-row sm:items-end sm:justify-between"
   >
-    <h2 class="font-headline-lg text-headline-lg font-semibold text-on-surface">
+    <h2 class="font-display-lg text-2xl font-bold leading-tight text-on-surface sm:text-3xl lg:text-4xl">
       Últimos artículos
     </h2>
     <span class="font-label-sm text-label-sm text-on-surface-variant"
       >{currentYear}</span
     >
   </div>
-  <ArticleCard
-    title="Aprendiendo Astro"
-    description="Intentando entender Astro y sus server islands"
-    format="article"
-    status="guide"
-    tags={["Astro", "SSR", "Islands", "TypeScript"]}
-    createdAt={new Date(currentYear, 0, 1)}
-    updatedAt={new Date(currentYear, 0, 8)}
-    cover={{
-      title: "SSR & \nISLANDS",
-      subtitle: "// intentando entender Astro",
-    }}
-    metadata={{ readingTime: "5 min de lectura" }}
-  />
+  {state === "loading" ? (
+    <SectionLoading label="Cargando artículos" />
+  ) : state === "error" ? (
+    <SectionError description="No fue posible recuperar los últimos artículos." />
+  ) : featuredPost ? (
+    <>
+      <ArticleCard
+        href={`/posts/${featuredPost.slug}`}
+        title={featuredPost.title}
+        description={featuredPost.description}
+        format={featuredPost.format}
+        status={featuredPost.status}
+        tags={featuredPost.tags}
+        createdAt={featuredPost.createdAt}
+        updatedAt={featuredPost.updatedAt}
+        cover={featuredPost.cover}
+        metadata={featuredPost.metadata}
+      />
+
+      {secondaryPosts.length > 0 && (
+        <div class="grid gap-grid_gap md:grid-cols-2 xl:grid-cols-3">
+          {secondaryPosts.map((post) => <PostCard post={post} />)}
+        </div>
+      )}
+    </>
+  ) : (
+    <SectionEmpty
+      title="Todavía no hay artículos"
+      description="Los próximos aprendizajes aparecerán aquí cuando estén publicados."
+    />
+  )}
 </section>

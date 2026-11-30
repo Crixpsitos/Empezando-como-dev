@@ -1,5 +1,7 @@
-export type ArticleStatus = "learning" | "guide" | "project";
-export type ArticleFormat = "article" | "video" | "mixed";
+import type { PostFormat, PostStatus } from "../../domain/posts/post";
+
+export type ArticleStatus = PostStatus;
+export type ArticleFormat = PostFormat;
 
 const statusLabels: Record<ArticleStatus, string> = {
   learning: "Aprendiendo",
@@ -7,7 +9,14 @@ const statusLabels: Record<ArticleStatus, string> = {
   project: "Proyecto",
 };
 
+const formatLabels: Record<ArticleFormat, string> = {
+  article: "Artículo",
+  video: "Video",
+  mixed: "Artículo + video",
+};
+
 export const getStatusLabel = (status: ArticleStatus) => statusLabels[status];
+export const getFormatLabel = (format: ArticleFormat) => formatLabels[format];
 
 export const getPublishedDate = (date: Date) =>
   date.toLocaleDateString("es-ES", {

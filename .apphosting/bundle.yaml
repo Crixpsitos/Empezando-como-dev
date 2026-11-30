@@ -10,4 +10,4 @@ metadata:
   adapterPackageName: "@apphosting/astro-adapter"
   adapterVersion: 0.0.2
   framework: astro
-  frameworkVersion: 7.2.10
+  frameworkVersion: 7.3.5

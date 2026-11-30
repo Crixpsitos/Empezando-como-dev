@@ -1,0 +1,19 @@
+{
+  "slug": "mi-primer-post",
+  "title": "Mi primer post",
+  "description": "Una descripción corta que aparecerá en las tarjetas del blog.",
+  "format": "article",
+  "status": "learning",
+  "visibility": "draft",
+  "featured": false,
+  "tags": ["Astro", "TypeScript"],
+  "cover": {
+    "image": "https://example.com/images/mi-primer-post.webp",
+    "title": "MI PRIMER POST",
+    "subtitle": "// notas de desarrollo"
+  },
+  "metadata": {
+    "readingTime": "5 min de lectura"
+  },
+  "publishedAt": "2026-09-25T12:00:00.000Z"
+}

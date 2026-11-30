@@ -9,17 +9,22 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "posts:create": "tsx scripts/posts/create-post.ts",
+    "posts:seed": "tsx scripts/posts/seed-posts.ts",
+    "posts:feature": "tsx scripts/posts/set-featured-post.ts",
+    "posts:indexes": "tsx scripts/posts/create-indexes.ts"
   },
   "dependencies": {
     "@apphosting/astro-adapter": "^0.0.2",
-    "@astrojs/node": "^11.1.5",
-    "@astrojs/react": "^6.0.5",
+    "@astrojs/node": "^11.1.6",
+    "@astrojs/react": "^7.0.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
-    "astro": "^7.2.10",
+    "astro": "^7.3.5",
     "firebase-admin": "^14.3.0",
+    "mongoose": "^9.10.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3"
@@ -28,5 +33,9 @@
     "esbuild": true,
     "@firebase/util": true,
     "protobufjs": true
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }

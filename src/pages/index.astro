@@ -3,10 +3,42 @@
 import Layout from '../layouts/Layout.astro';
 import HomeHeroSection from '../components/sections/home/HomeHeroSection.astro';
 import HomeArticleSection from '../components/sections/home/HomeArticleSection.astro';
+import { getReadDatabaseConnection } from '../infrastructure/database/mongoose';
+import { MongoosePostRepository } from '../infrastructure/repositories/mongoose-post.repository';
+import HomeVideoSection from '../components/sections/home/HomeVideoSection.astro';
+import HomePersonalSection from '../components/sections/home/HomePersonalSection.astro';
 
+const repository = getReadDatabaseConnection().then(
+	(connection) => new MongoosePostRepository(connection),
+);
+
+const [postsResult, videosResult] = await Promise.allSettled([
+	repository.then((postRepository) =>
+		postRepository.findPublishedPage({ limit: 4 }),
+	),
+	repository.then((postRepository) =>
+		postRepository.findPublishedVideos({ limit: 4 }),
+	),
+]);
+
+if (postsResult.status === "rejected") {
+	console.error("No se pudieron cargar los artículos", postsResult.reason);
+}
+
+if (videosResult.status === "rejected") {
+	console.error("No se pudieron cargar los videos", videosResult.reason);
+}
 ---
 
 <Layout title="Inicio" description="Empezando como Dev">
 	<HomeHeroSection />
-	<HomeArticleSection />
+	<HomeArticleSection
+		posts={postsResult.status === "fulfilled" ? postsResult.value.items : []}
+		state={postsResult.status === "rejected" ? "error" : "ready"}
+	/>
+	<HomeVideoSection
+		videos={videosResult.status === "fulfilled" ? videosResult.value.items : []}
+		state={videosResult.status === "rejected" ? "error" : "ready"}
+	/>
+	<HomePersonalSection />
 </Layout>
